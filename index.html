@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhiyue Zhang</title>
+  <meta name="description" content="Zhiyue Zhang (张志越), 3D vision algorithm engineer at DJI. Stereo matching and depth perception on glass, mirrors and other non-Lambertian surfaces.">
+  <link rel="canonical" href="https://alexxx-yyer.github.io/Personal-Page/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zhiyue Zhang">
+  <meta property="og:description" content="Depth perception for surfaces that fool cameras: glass, mirrors and other non-Lambertian materials.">
+  <meta property="og:url" content="https://alexxx-yyer.github.io/Personal-Page/">
+  <meta property="og:image" content="https://alexxx-yyer.github.io/Personal-Page/assets/img/arstereo_arch.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+<header class="top">
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <!-- Put a phone-free PDF at assets/cv.pdf, then uncomment here and in the contact links below:
+    <a href="assets/cv.pdf">CV</a> -->
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+<section class="intro">
+  <div class="intro-text">
+    <div class="who">
+      <img src="assets/img/avatar.jpg" width="92" height="92" alt="Portrait of Zhiyue Zhang">
+      <div>
+        <h1>Zhiyue Zhang<span lang="zh">张志越</span></h1>
+        <p>3D Vision Algorithm Engineer, DJI</p>
+      </div>
+    </div>
+    <p class="lede">I work on depth perception for surfaces that fool cameras: glass, mirrors, and anything else that shows each eye a different picture.</p>
+    <p>I am a 3D vision algorithm engineer at <a href="https://www.dji.com/">DJI</a>, where I develop edge-deployed autofocus and focus tracking algorithms for handheld cameras, using monocular, stereo and multi-sensor depth estimation together with 3D point tracking. I received my MSc(Eng) from <a href="https://www.hku.hk/">HKU</a>, where I did research with <a href="https://xjqi.github.io/">Prof. Xiaojuan Qi</a>. Earlier I worked on robot perception at <a href="https://www.robosense.ai/">RoboSense</a> and studied optics at <a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a>.</p>
+    <p>3D vision is the field I plan to work in for the long term.</p>
+    <ul class="links">
+      <li><a href="mailto:alexcycheung@connect.hku.hk">alexcycheung@connect.hku.hk</a></li>
+      <li><a href="https://github.com/alexxx-yyer">GitHub</a></li>
+      <!-- <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li> -->
+      <!-- <li><a href="assets/cv.pdf">CV</a></li> -->
+    </ul>
+  </div>
+
+  <figure class="demo" id="demo">
+    <div class="stage">
+      <canvas role="img" aria-label="A camera image on the left of the divider and the estimated depth map on the right"></canvas>
+      <div class="split"></div>
+      <span class="tag tag-l">Left camera</span>
+      <span class="tag tag-r">ARStereo</span>
+      <input type="range" min="0" max="100" step="0.5" value="46" aria-label="Move the divider between camera image and estimated depth">
+      <button class="play" type="button" aria-label="Pause clip">
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      </button>
+    </div>
+    <div class="demo-row">
+      <div class="methods" role="group" aria-label="Depth method">
+        <button type="button" data-tile="1" aria-pressed="true">ARStereo</button>
+        <button type="button" data-tile="2" aria-pressed="false">PromptStereo</button>
+        <button type="button" data-tile="3" aria-pressed="false">FoundationStereo</button>
+      </div>
+      <span class="legend">near <i></i> far</span>
+    </div>
+    <figcaption><span id="demo-text"><strong>The window is closed.</strong> ARStereo returns the pane itself. In the other two, the wire fence outside shows through for parts of the clip.</span> Apple Vision Pro footage from the Spatial Video Dataset, no fine-tuning.</figcaption>
+    <div class="demo-row">
+      <div class="scenes" role="group" aria-label="Scene">
+        <button type="button" data-scene="window" aria-pressed="true" aria-label="Window" style="background-image:url(assets/clips/window.jpg)"></button>
+        <button type="button" data-scene="mirror" aria-pressed="false" aria-label="Mirror" style="background-image:url(assets/clips/mirror.jpg)"></button>
+        <button type="button" data-scene="glasswall" aria-pressed="false" aria-label="Glass wall" style="background-image:url(assets/clips/glasswall.jpg)"></button>
+      </div>
+      <a class="small" href="https://alexxx-yyer.github.io/ARStereo-page/">More scenes and methods</a>
+    </div>
+  </figure>
+</section>
+
+<section class="sec" id="news">
+  <h2>News</h2>
+  <div>
+    <ul class="dated">
+      <li><time datetime="2026-12">2026.12</time><span>The ARStereo <a href="https://alexxx-yyer.github.io/ARStereo-page/">project page</a> and <a href="https://github.com/alexxx-yyer/ARStereo">code</a> are online.</span></li>
+      <li><time datetime="2026-11">2026.11</time><span><a href="#arstereo">ARStereo</a> is accepted to AAAI 2027.</span></li>
+      <li><time datetime="2026-11">2026.11</time><span>Became a full-time 3D vision algorithm engineer at DJI.</span></li>
+      <li><time datetime="2026-11">2026.11</time><span>Graduated from HKU with an MSc(Eng), top 3 by CGPA (top 1%).</span></li>
+      <li><time datetime="2026-07">2026.07</time><span>Joined DJI in Shenzhen as a 3D vision algorithm intern.</span></li>
+      <li><time datetime="2026-06">2026.06</time><span><a href="#foundationgeo">FoundationGeo</a> is accepted to ECCV 2026.</span></li>
+    </ul>
+    <details>
+      <summary>Earlier</summary>
+      <ul class="dated">
+        <li><time datetime="2025-09">2025.09</time><span>Started the MSc(Eng) in Electrical and Electronic Engineering at HKU.</span></li>
+        <li><time datetime="2025-06">2025.06</time><span>Graduated from Sun Yat-sen University with an Excellent Bachelor Thesis award (top 5%).</span></li>
+        <li><time datetime="2025-05">2025.05</time><span>Joined RoboSense as a robotics perception intern.</span></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="research">
+  <h2>Research</h2>
+  <div>
+    <p class="question">How can a camera measure the distance to a surface it can barely see?</p>
+    <ul class="themes">
+      <li>
+        <h3>Stereo on glass and mirrors</h3>
+        <div>
+          <p>Transparent and reflective surfaces look different from each viewpoint, so binocular matching has nothing reliable to match. I use frozen monocular models as a second opinion, both when features are matched and when the disparity is refined.</p>
+          <p class="dim small">See <a href="#arstereo">ARStereo</a></p>
+        </div>
+      </li>
+      <li>
+        <h3>Geometry with real scale</h3>
+        <div>
+          <p>Monocular models recover convincing shape but struggle with absolute distance, especially for cameras unlike those in the training data. I build synthetic data that covers the focal lengths real datasets miss.</p>
+          <p class="dim small">See <a href="#foundationgeo">FoundationGeo</a></p>
+        </div>
+      </li>
+      <li>
+        <h3>Depth that runs on the edge</h3>
+        <div>
+          <p>A depth model is only useful to a robot if it keeps up. I distill and quantize stereo models for streaming use, and test whether better depth leads to better obstacle avoidance.</p>
+          <p class="dim small">See <a href="#realtime">Real-time ARStereo</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="publications">
+  <h2>Publications</h2>
+  <div>
+    <article class="work" id="arstereo">
+      <button class="thumb" type="button" aria-label="Enlarge the ARStereo architecture figure"><img src="assets/img/arstereo_arch.jpg" width="1400" height="732" loading="lazy" alt="ARStereo architecture: a monocular-to-stereo adapter feeds the cost volume, and surface-consistency guidance steers the refinement"></button>
+      <div>
+        <h3><a href="https://alexxx-yyer.github.io/ARStereo-page/">ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching</a></h3>
+        <p class="authors"><b>Zhiyue Zhang</b>*, Muxin Liu*, Xiaoyang Lyu, Xiaojuan Qi†</p>
+        <p class="venue"><b>AAAI 2027</b>, first author <span class="dim">(* equal contribution, † corresponding author)</span></p>
+        <p class="tldr">Turns a frozen monocular depth model into matching-aware stereo features and a surface-consistency cue. Ranks first on every Booster metric (RMSE 1.63, previous best 1.94) while staying first or competitive on KITTI and Middlebury.</p>
+        <div class="acts">
+          <a href="https://alexxx-yyer.github.io/ARStereo-page/">Project page</a>
+          <a href="https://github.com/alexxx-yyer/ARStereo">Code</a>
+          <button type="button" data-open="abs-1" aria-expanded="false">Abstract</button>
+          <button type="button" data-open="bib-1" aria-expanded="false">BibTeX</button>
+        </div>
+        <div class="more" id="abs-1" hidden>Recent stereo foundation models, enabled by large-scale training data and pretrained visual representations, have demonstrated strong zero-shot generalization across diverse scenes. Nevertheless, they remain unreliable on non-Lambertian surfaces, such as reflective and transparent objects, where view-dependent appearance makes binocular correspondence inherently ambiguous. Although targeted training data can improve performance in these challenging regions, excessive specialization may compromise the general matching capability of stereo foundation models. To address this challenge, we propose ARStereo, a framework that combines complementary model-level and data-level designs. At the model level, we introduce a Monocular-to-Stereo Adapter (M2SA), which transforms intermediate representations from a frozen monocular depth foundation model into multi-scale, matching-aware structural features before cost-volume construction. We further incorporate surface-consistency guidance into recurrent refinement, leveraging local geometric discrepancies between monocular and stereo estimates to guide disparity updates. Together, these designs enable the stereo network to exploit hierarchical geometric priors as effective complementary cues when binocular evidence is unreliable. At the data level, we construct the Ambiguous Regions Stereo (ARS) dataset, comprising 25K synthetic stereo pairs with diverse objects, non-Lambertian materials, and illumination conditions. By balancing ARS with general stereo training data, ARStereo improves matching in challenging regions while preserving broad zero-shot generalization. Experiments show that ARStereo achieves state-of-the-art performance on Booster and substantial improvements on reflective and transparent regions, while maintaining leading or competitive zero-shot accuracy on KITTI and Middlebury. Qualitative results further demonstrate robust generalization to in-the-wild non-Lambertian scenes.</div>
+        <div class="more" id="bib-1" hidden><pre>@inproceedings{zhang2027arstereo,
+  title     = {{ARStereo}: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching},
+  author    = {Zhang, Zhiyue and Liu, Muxin and Lyu, Xiaoyang and Qi, Xiaojuan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre><button class="copy" type="button">Copy BibTeX</button></div>
+      </div>
+    </article>
+
+    <article class="work" id="foundationgeo">
+      <button class="thumb" type="button" aria-label="Enlarge the FoundationGeo teaser"><img src="assets/img/foundationgeo.jpg" width="960" height="549" loading="lazy" alt="FoundationGeo teaser: metric depth accuracy over seven datasets and reconstructions of indoor, driving and manipulation scenes"></button>
+      <div>
+        <h3><a href="https://mx-liu6.github.io/FoundationGeo-web/">FoundationGeo: Learning Spatial Pixel-Wise Fields for Monocular Metric Geometry</a></h3>
+        <p class="authors">Muxin Liu*, Xiaoyang Lyu*, Tianhe Ren, Peng Dai, Xiaoshan Wu, <b>Zhiyue Zhang</b>, Jiaqi Zhang, Jiehong Lin, Shaoshuai Shi†, Xiaojuan Qi†</p>
+        <p class="venue"><b>ECCV 2026</b></p>
+        <p class="tldr">Pixel-wise scale and ray-direction fields turn relative geometry into metric 3D point maps. I generated the multi-focal synthetic data (35K+ Blender renders) that fills the gaps in focal-length coverage.</p>
+        <div class="acts">
+          <a href="https://arxiv.org/abs/2607.11588">Paper</a>
+          <a href="https://mx-liu6.github.io/FoundationGeo-web/">Project page</a>
+          <a href="https://github.com/mx-liu6/FoundationGeo">Code</a>
+          <a href="https://huggingface.co/mxliu-hku/FoundationGeo-1.1">Model</a>
+          <button type="button" data-open="abs-2" aria-expanded="false">Abstract</button>
+          <button type="button" data-open="bib-2" aria-expanded="false">BibTeX</button>
+        </div>
+        <div class="more" id="abs-2" hidden>We present FoundationGeo, a two-stage framework that explicitly bridges relative and metric prediction via spatial calibration and principled data design. Stage 1 learns a high-fidelity, affine-invariant geometry model by initializing with DINOv3 and training on a curated 10.2M-sample multi-domain corpus with complementary local-detail supervision, yielding sharp boundaries and strong cross-domain generalization. Stage 2 moves beyond global scaling by introducing lightweight pixel-wise calibration fields for metric estimation: a scale field for spatially varying metric alignment and a ray-direction correction field that mitigates directional bias in point-map geometry, together producing metrically consistent 3D point maps. Beyond model design, we identify camera intrinsic coverage, especially focal length distribution mismatch between training and test data, as a key bottleneck for zero-shot metric generalization: performance drops sharply when test intrinsics fall outside the training distribution. To address this, we synthesize additional training data across diverse focal lengths using a Blender-based data engine, repairing under-covered focal regimes and improving robustness under intrinsic shift. Extensive zero-shot evaluations across seven benchmarks show that FoundationGeo significantly strengthens cross-domain robustness, staying near the top across diverse domains while avoiding the sharp cross-domain performance drops observed in other methods. This consistency translates into the best overall performance, surpassing heavier baselines by over 5.2% on average.</div>
+        <div class="more" id="bib-2" hidden><pre>@inproceedings{liu2026foundationgeo,
+  title        = {FoundationGeo: Learning Spatial Pixel-Wise Fields for Monocular Metric Geometry},
+  author       = {Liu, Muxin and Lyu, Xiaoyang and Ren, Tianhe and Dai, Peng and Wu, Xiaoshan and Zhang, Zhiyue and Zhang, Jiaqi and Lin, Jiehong and Shi, Shaoshuai and Qi, Xiaojuan},
+  booktitle    = {European Conference on Computer Vision},
+  pages        = {353--371},
+  year         = {2026},
+  organization = {Springer}
+}</pre><button class="copy" type="button">Copy BibTeX</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <h2>Projects</h2>
+  <div>
+    <article class="work" id="realtime">
+      <div class="thumb"><img src="assets/img/realtime.jpg" width="560" height="280" loading="lazy" alt="Depth maps from real-time stereo methods on a glass corridor"></div>
+      <div>
+        <h3><a href="https://alexxx-yyer.github.io/Demo-Page-Glass-Aware-Illumination-Invariant-Stereo-Foundation-Model/">Real-time ARStereo</a></h3>
+        <p class="tldr">Feature and iteration distillation plus TensorRT INT8 quantization bring ARStereo to 96 FPS at 544 × 544 on an RTX 5080, and 74 FPS end to end with ROS and CUDA pre-processing. In NavDP simulation, its depth improves obstacle avoidance around glass and mirrors.</p>
+        <div class="acts"><a href="https://alexxx-yyer.github.io/Demo-Page-Glass-Aware-Illumination-Invariant-Stereo-Foundation-Model/">Demo</a></div>
+      </div>
+    </article>
+    <article class="work" id="microscopy">
+      <div class="thumb"><img src="assets/img/micro.jpg" width="960" height="540" loading="lazy" alt="A microscopic sample next to its disparity map"></div>
+      <div>
+        <h3><a href="https://alexxx-yyer.github.io/project-page-microscopic-3d-reconstruction">Microscopic 3D reconstruction</a></h3>
+        <p class="tldr">My bachelor thesis: a stereo microscope with structured-light illumination that reconstructs small samples with about 10 µm absolute error, using Gray codes on textureless parts and learned stereo matching elsewhere.</p>
+        <div class="acts"><a href="https://alexxx-yyer.github.io/project-page-microscopic-3d-reconstruction">Project page</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+  <div>
+    <h3>Work</h3>
+    <ul class="cv">
+      <li><span class="when">2026.11 to now</span><div><strong><a href="https://www.dji.com/">DJI</a></strong>, 3D vision algorithm engineer, Shenzhen<p class="dim small">Edge-deployed autofocus and focus tracking algorithms for handheld cameras, built on monocular, stereo and multi-sensor depth estimation and 3D point tracking.</p></div></li>
+      <li><span class="when">2026.07 to 2026.11</span><div><strong><a href="https://www.dji.com/">DJI</a></strong>, 3D vision algorithm intern, Shenzhen</div></li>
+      <li><span class="when">2025.05 to 2026.02</span><div><strong><a href="https://www.robosense.ai/">RoboSense</a></strong>, robotics perception algorithm intern, Shenzhen<p class="dim small">Automated stereo calibration (0.3 px reprojection RMSE), multi-sensor capture rigs, and segmentation and stereo depth on Orin.</p></div></li>
+      <li><span class="when">2025.03 to 2025.05</span><div><strong><a href="https://www.zyt.com/">DJI Auto</a></strong>, autonomous driving software intern, Shenzhen<p class="dim small">Deployment and validation of city navigation on a TDA4 platform.</p></div></li>
+    </ul>
+    <h3>Education</h3>
+    <ul class="cv">
+      <li><span class="when">2025.09 to 2026.11</span><div><strong><a href="https://www.hku.hk/">The University of Hong Kong</a></strong><p class="dim small">MSc(Eng) in Electrical and Electronic Engineering</p></div></li>
+      <li><span class="when">2021.09 to 2025.06</span><div><strong><a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a></strong>, Guangzhou<p class="dim small">B.S. in Opto-Electronics Information Science and Engineering, School of Physics</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="honors">
+  <h2>Honors and service</h2>
+  <ul class="dated">
+    <li><span class="when">2026</span><span>Top 3 in the MSc(Eng) by CGPA, The University of Hong Kong (top 1%)</span></li>
+    <li><span class="when">2026</span><span>Excellent Master's Dissertation, The University of Hong Kong (top 5%)</span></li>
+    <li><span class="when">2025</span><span>Excellent Bachelor Thesis, Sun Yat-sen University (top 5%)</span></li>
+    <li><span class="when">2024</span><span>Third-Class Scholarship, also in 2022</span></li>
+    <li><span class="when">2023</span><span>Outstanding Student Leader Scholarship, also in 2022</span></li>
+    <li><span class="when">2021</span><span>Head of the School of Physics media center until 2023, leading a team of 20</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Zhiyue Zhang</span>
+  <span>Last updated December 2026</span>
+</footer>
+</div>
+
+<dialog aria-label="Enlarged figure"><img alt=""><button type="button">Close</button></dialog>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
