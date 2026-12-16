@@ -15,8 +15,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter-normal-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin-e99b45.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=6">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,6 @@
     <a class="brand" href="#main">Zhiyue Zhang</a>
     <nav aria-label="Sections">
       <a href="#news">News</a>
-      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
@@ -81,46 +80,6 @@
       <li><time datetime="2025-03">2025.03</time><span>Joined DJI Auto as an autonomous driving software intern.</span></li>
       </ul>
     </details>
-  </section>
-
-  <section id="research">
-    <div class="head"><h2>Research</h2><a href="#publications">View publications ↓</a></div>
-    <p class="question">How can a camera measure the distance to a surface it can barely see?</p>
-
-    <figure class="demo" id="demo">
-      <div class="stage">
-        <canvas role="img" aria-label="A camera image on the left of the divider and the estimated depth map on the right"></canvas>
-        <div class="split"></div>
-        <span class="tag tag-l">Left camera</span>
-        <span class="tag tag-r">ARStereo</span>
-        <input type="range" min="0" max="100" step="0.5" value="46" aria-label="Move the divider between camera image and estimated depth">
-        <button class="play" type="button" aria-label="Pause clip">
-          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
-        </button>
-      </div>
-      <figcaption>
-        <p class="hint">Drag the divider to compare the photo with the estimated depth.</p>
-        <div class="methods" role="group" aria-label="Depth method">
-          <button type="button" data-tile="1" aria-pressed="true">ARStereo (ours)</button>
-          <button type="button" data-tile="2" aria-pressed="false">PromptStereo</button>
-          <button type="button" data-tile="3" aria-pressed="false">FoundationStereo</button>
-        </div>
-        <p id="demo-text"><strong>The window is closed.</strong> ARStereo returns the pane itself. In the other two, the wire fence outside shows through for parts of the clip.</p>
-        <div class="scenes" role="group" aria-label="Scene">
-          <button type="button" data-scene="window" aria-pressed="true" aria-label="Window" style="background-image:url(assets/clips/window.jpg)"></button>
-          <button type="button" data-scene="mirror" aria-pressed="false" aria-label="Mirror" style="background-image:url(assets/clips/mirror.jpg)"></button>
-          <button type="button" data-scene="glasswall" aria-pressed="false" aria-label="Glass wall" style="background-image:url(assets/clips/glasswall.jpg)"></button>
-        </div>
-        <p class="note">Near <i class="ramp"></i> far. Apple Vision Pro footage from the Spatial Video Dataset, no fine-tuning. <a href="https://alexxx-yyer.github.io/ARStereo-page/">More scenes</a></p>
-      </figcaption>
-    </figure>
-
-    <div class="rows">
-      <div><h3>Stereo on glass and mirrors</h3><div><p>Transparent and reflective surfaces look different from each viewpoint, so binocular matching has nothing reliable to match. I use frozen monocular models as a second opinion, both when features are matched and when the disparity is refined.</p><p class="note">Example: <a href="#arstereo">ARStereo</a></p></div></div>
-      <div><h3>Geometry with real scale</h3><div><p>Monocular models recover convincing shape but struggle with absolute distance, especially for cameras unlike those in the training data. I build synthetic data that covers the focal lengths real datasets miss.</p><p class="note">Example: <a href="#foundationgeo">FoundationGeo</a></p></div></div>
-      <div><h3>Depth that runs on the edge</h3><div><p>A depth model is only useful to a robot if it keeps up. I distill and quantize stereo models for streaming use, and test whether better depth leads to better obstacle avoidance.</p><p class="note">Example: <a href="#realtime">Real-time ARStereo</a></p></div></div>
-    </div>
   </section>
 
   <section id="publications">
@@ -258,6 +217,6 @@
 <footer><div class="wrap"><span>© 2026 Zhiyue Zhang</span><span>Last updated December 2026</span></div></footer>
 
 <dialog aria-label="Enlarged figure"><img alt=""><button type="button">Close</button></dialog>
-<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

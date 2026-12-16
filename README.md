@@ -14,4 +14,3 @@ Preview locally with `python3 -m http.server 8000`.
 - **News**: add an `<li>` at the top of the first list; move old ones into "Earlier news".
 - **New paper**: copy an `<article class="work">` and give its `abs-N` / `bib-N` new ids.
 - **Biography**: exists twice, `data-lang="en"` and `data-lang="zh"`. Edit both.
-- **Glass demo**: `assets/clips/<scene>.mp4` is one row of four aligned 600x480 tiles (left camera, ARStereo, PromptStereo, FoundationStereo), `<scene>.jpg` its first frame. Captions live in `SCENES` in `assets/js/main.js`.
