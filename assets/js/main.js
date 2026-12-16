@@ -10,21 +10,6 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  /* ---------- theme: system → light → dark → system ---------- */
-  var THEME_LABEL = { system: 'Theme: follow system', light: 'Theme: light', dark: 'Theme: dark' };
-  function applyTheme(mode) {
-    if (mode === 'light' || mode === 'dark') { root.setAttribute('data-theme', mode); store.set('theme', mode); }
-    else { root.removeAttribute('data-theme'); store.del('theme'); mode = 'system'; }
-    $$('.theme-btn').forEach(function (b) { b.setAttribute('data-mode', mode); b.setAttribute('aria-label', THEME_LABEL[mode]); });
-  }
-  applyTheme(root.getAttribute('data-theme') || 'system');
-  $$('.theme-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var cur = b.getAttribute('data-mode');
-      applyTheme(cur === 'system' ? 'light' : cur === 'light' ? 'dark' : 'system');
-    });
-  });
-
   /* ---------- mobile menu ---------- */
   var menuBtn = $('.menu-btn'), panel = $('#mobile-panel');
   if (menuBtn && panel) {

@@ -15,7 +15,7 @@
   var yaw = 0.42, pitch = 0.42, tYaw = yaw, tPitch = pitch;
   var pointer = null;               // {x, y} in 0..1 while hovering
   var t = 0, last = 0, running = false, visible = true;
-  var INK = '243, 241, 236', AMBER = '223, 177, 107';
+  var INK = '17, 19, 24', AMBER = '154, 107, 38';
 
   function resize() {
     var r = wrap.getBoundingClientRect();
@@ -57,13 +57,6 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-
-    // soft amber haze around the bump
-    var hp = project(0.28, 0.34, -0.12);
-    var g = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, H * 0.9);
-    g.addColorStop(0, 'rgba(' + AMBER + ', 0.07)');
-    g.addColorStop(1, 'rgba(' + AMBER + ', 0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     // grid points
     var P = [];

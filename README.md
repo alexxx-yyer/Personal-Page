@@ -19,15 +19,15 @@ Pages serves the `main` branch root at https://alexxx-yyer.github.io/Personal-Pa
 | Path | Contents |
 |---|---|
 | `index.html` | All content: sidebar card, then sections 01 About → 09 Misc |
-| `assets/css/style.css` | Styles. Theme tokens (light + dark) at the top |
+| `assets/css/style.css` | Styles. Colour tokens at the top; the page is fixed to white |
 | `assets/css/fonts.css`, `assets/fonts/` | Self-hosted Inter, Cormorant Garamond, JetBrains Mono (loads in mainland China too) |
 | `assets/js/field.js` | The DEPTH.FIELD wireframe animation in the profile card |
-| `assets/js/main.js` | Theme (system / light / dark), EN/中文 bio, FIG. 01 panels, news filter, Abstract/BibTeX, lightbox, scroll spy |
+| `assets/js/main.js` | EN/中文 bio, FIG. 01 panels, news filter, Abstract/BibTeX, lightbox, scroll spy |
 | `assets/img/` | Avatar, paper and project thumbnails, `logos/` for education and experience |
 
 ## Common edits
 
-- **After editing CSS or JS**: bump `?v=3` on those links in `index.html` so visitors do not get a cached copy.
+- **After editing CSS or JS**: bump `?v=4` on those links in `index.html` so visitors do not get a cached copy.
 - **CV**: drop a PDF at `assets/cv.pdf`. Until it exists, the CV links are dimmed automatically.
 - **News**: add a `.news-item` at the top of `#news-list` with `data-year`. Items marked `data-more` sit behind the "earlier entries" button; the count updates itself.
 - **New paper**: copy one `<article class="pub">`, bump `[W.0x]`, and give its drawers unique ids (`abs-N`, `bib-N`, `bibtxt-N`).

@@ -1,10 +1,11 @@
 /* ==========================================================
    Zhiyue Zhang · homepage
    Layout and tokens follow the editorial "PRISM" style:
-   warm paper / ink, amber accent, serif + sans + mono.
+   plain white page, amber accent, serif + sans + mono.
+   The page is fixed to light (data-theme on <html>); dark tokens are kept but unused.
    ========================================================== */
 :root {
-  --background: #f6f4ef;
+  --background: #ffffff;
   --foreground: #111318;
   --primary: #111318;
   --accent: #9a6b26;
@@ -12,24 +13,24 @@
   --accent-50: rgba(154, 107, 38, .5);
   --accent-45: rgba(154, 107, 38, .45);
   --accent-fill: rgba(184, 134, 54, .14);
-  --n50: #faf9f5;
-  --n100: #efece6;
-  --n200: #e2ddd4;
-  --n300: #cbc4b8;
-  --n400: #958e82;
-  --n500: #6b655b;
-  --n600: #4c473f;
-  --n700: #33302b;
-  --n800: #1e1c19;
+  --n50: #fafafa;
+  --n100: #f4f4f5;
+  --n200: #e4e4e7;
+  --n300: #c8c8cd;
+  --n400: #73737a;
+  --n500: #5f5f66;
+  --n600: #45454b;
+  --n700: #2e2e33;
+  --n800: #1c1c20;
   --n900: #111318;
   --hairline: rgba(17, 19, 24, .13);
-  --card-bg: rgba(255, 255, 255, .55);
+  --card-bg: #ffffff;
   --thumb-bg: #ffffff;
-  --bg-75: rgba(246, 244, 239, .75);
-  --bg-90: rgba(246, 244, 239, .9);
+  --bg-75: rgba(255, 255, 255, .85);
+  --bg-90: rgba(255, 255, 255, .95);
   --panel-active: rgba(17, 19, 24, .03);
   --panel-hover: rgba(17, 19, 24, .015);
-  --fig-bg: rgba(255, 255, 255, .35);
+  --fig-bg: #ffffff;
   --deco: rgba(17, 19, 24, .04);
   --theme-border: var(--n200);
   --theme-bg: var(--background);
@@ -119,10 +120,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-}
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: var(--noise);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img, video, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -229,11 +226,11 @@ svg.i-md { width: 14px; height: 14px; flex: none; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .corner { position: absolute; z-index: 20; pointer-events: none; font: 10px/1 var(--font-mono); }
-.corner.tl { top: 4px; left: 6px; color: rgba(255, 255, 255, .35); }
+.corner.tl { top: 4px; left: 6px; color: rgba(149, 142, 130, .5); }
 .corner.br { bottom: 4px; right: 6px; color: rgba(149, 142, 130, .5); }
 
 .field {
-  position: relative; height: 128px; width: 100%; overflow: hidden; background: #0a0b0e;
+  position: relative; height: 128px; width: 100%; overflow: hidden; background: #ffffff;
   border-bottom: 1px solid var(--hairline); cursor: crosshair; user-select: none; -webkit-user-select: none;
 }
 @media (min-width: 640px) { .field { height: 144px; } }
@@ -241,16 +238,16 @@ svg.i-md { width: 14px; height: 14px; flex: none; }
 .field canvas { width: 100%; height: 100%; }
 .field-label {
   position: absolute; top: 10px; left: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none;
-  font: 400 9px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #958e82;
+  font: 400 9px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--n400);
 }
-.field-label .dot { width: 6px; height: 6px; border-radius: 50%; background: #dfb16b; }
-.field-label .ang { display: none; color: #6b655b; font-variant-numeric: tabular-nums; }
-@media (min-width: 640px) { .field-label .ang { display: inline; } }
+.field-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.field-label .ang { display: none; color: var(--n400); font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) and (max-width: 1023px) { .field-label .ang { display: inline; } }
 .field-status {
   position: absolute; top: 10px; right: 12px; display: inline-flex; align-items: center; gap: 6px; pointer-events: none;
-  padding: 2px 10px; border-radius: 999px; background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 255, 255, .15);
+  padding: 2px 10px; border-radius: 999px; background: #ffffff; border: 1px solid var(--hairline);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  font: 400 10px/1.5 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: #e2ddd4;
+  font: 400 10px/1.5 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--n600);
 }
 .field-status .pulse { width: 6px; height: 6px; border-radius: 50%; background: #34d399; animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
 @keyframes pulse { 50% { opacity: .5; } }

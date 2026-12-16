@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,22 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alexxx-yyer.github.io/Personal-Page/">
   <meta property="og:image" content="https://alexxx-yyer.github.io/Personal-Page/assets/img/avatar.jpg">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter-normal-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin-e99b45.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=3">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <script>
-    /* apply the saved theme before first paint: "light" | "dark" | absent = follow system */
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -52,18 +42,6 @@
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
-<!-- ============ background ornament ============ -->
-<div class="deco" aria-hidden="true">
-  <svg viewBox="0 0 600 600" fill="none">
-    <circle cx="300" cy="300" r="240" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6"/>
-    <circle cx="300" cy="300" r="175" stroke="currentColor" stroke-width="0.8"/>
-    <ellipse cx="300" cy="300" rx="250" ry="82" transform="rotate(-26 300 300)" stroke="currentColor" stroke-width="1"/>
-    <ellipse cx="300" cy="300" rx="250" ry="82" transform="rotate(34 300 300)" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 4"/>
-    <line x1="40" y1="300" x2="560" y2="300" stroke="currentColor" stroke-width="0.5"/>
-    <line x1="300" y1="40" x2="300" y2="560" stroke="currentColor" stroke-width="0.5"/>
-  </svg>
-</div>
-
 <!-- ============ top nav ============ -->
 <header class="topnav">
   <div class="topnav-bar">
@@ -79,19 +57,8 @@
           <a class="nav-link" href="#section-projects" data-nav="projects"><span class="num">03.</span><span>Projects</span></a>
           <a class="nav-link" href="assets/cv.pdf" target="_blank" rel="noopener" data-cv><span class="num">04.</span><span>CV</span></a>
         </nav>
-        <div class="nav-sep"></div>
-        <button class="theme-btn" type="button" data-mode="system" aria-label="Theme: follow system">
-          <svg class="ic-system" aria-hidden="true"><use href="#i-monitor"/></svg>
-          <svg class="ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
       </div>
       <div class="nav-mobile">
-        <button class="theme-btn" type="button" data-mode="system" aria-label="Theme: follow system">
-          <svg class="ic-system" aria-hidden="true"><use href="#i-monitor"/></svg>
-          <svg class="ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel">
           <span class="sr-only">Open main menu</span>
           <svg class="ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -633,7 +600,7 @@
   <button type="button" id="lightbox-close">Close</button>
 </div>
 
-<script src="assets/js/field.js?v=3" defer></script>
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/field.js?v=4" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>
