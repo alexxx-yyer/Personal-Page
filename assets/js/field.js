@@ -41,7 +41,8 @@
     var z2 = y * sp + z1 * cp;
     var D = 3.4, F = H * 1.8;
     var s = F / (D - z2);
-    return { x: W * 0.62 + x1 * s, y: H * 0.5 - y2 * s, z: z2 };
+    var k = Math.min(2.5, Math.max(1, W / (H * 2.1)));   // widen the mesh on banner-shaped cards
+    return { x: W * 0.62 + x1 * s * k, y: H * 0.5 - y2 * s, z: z2 };
   }
 
   function bracket(x, y, r, color) {
