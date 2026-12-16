@@ -3,259 +3,637 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhiyue Zhang</title>
-  <meta name="description" content="Zhiyue Zhang (张志越), 3D vision algorithm engineer at DJI. Stereo matching and depth perception on glass, mirrors and other non-Lambertian surfaces.">
+  <title>Zhiyue Zhang (张志越)</title>
+  <meta name="description" content="3D Vision Algorithm Engineer, DJI · 3D Vision and Spatial AI">
+  <meta name="author" content="Zhiyue Zhang">
+  <meta name="keywords" content="Zhiyue Zhang,张志越,Stereo Matching,3D Vision,Spatial AI,The University of Hong Kong">
   <link rel="canonical" href="https://alexxx-yyer.github.io/Personal-Page/">
+  <meta property="og:title" content="Zhiyue Zhang (张志越)">
+  <meta property="og:description" content="3D Vision Algorithm Engineer, DJI · 3D Vision and Spatial AI">
+  <meta property="og:site_name" content="Zhiyue Zhang's Academic Website">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Zhiyue Zhang">
-  <meta property="og:description" content="Depth perception for surfaces that fool cameras: glass, mirrors and other non-Lambertian materials.">
   <meta property="og:url" content="https://alexxx-yyer.github.io/Personal-Page/">
-  <meta property="og:image" content="https://alexxx-yyer.github.io/Personal-Page/assets/img/arstereo_arch.jpg">
+  <meta property="og:image" content="https://alexxx-yyer.github.io/Personal-Page/assets/img/avatar.jpg">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <link rel="preload" href="assets/fonts/Inter-normal-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin-e99b45.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <script>
+    /* apply the saved theme before first paint: "light" | "dark" | absent = follow system */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="page">
 
-<header class="top">
-  <nav aria-label="Sections">
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <!-- Put a phone-free PDF at assets/cv.pdf, then uncomment here and in the contact links below:
-    <a href="assets/cv.pdf">CV</a> -->
-  </nav>
-  <button class="theme" type="button" aria-label="Switch between light and dark">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>
-  </button>
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="mk-acc" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" class="f-acc"/></marker>
+    <marker id="mk-n" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" class="f-n400"/></marker>
+  </defs>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<!-- ============ background ornament ============ -->
+<div class="deco" aria-hidden="true">
+  <svg viewBox="0 0 600 600" fill="none">
+    <circle cx="300" cy="300" r="240" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6"/>
+    <circle cx="300" cy="300" r="175" stroke="currentColor" stroke-width="0.8"/>
+    <ellipse cx="300" cy="300" rx="250" ry="82" transform="rotate(-26 300 300)" stroke="currentColor" stroke-width="1"/>
+    <ellipse cx="300" cy="300" rx="250" ry="82" transform="rotate(34 300 300)" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 4"/>
+    <line x1="40" y1="300" x2="560" y2="300" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="300" y1="40" x2="300" y2="560" stroke="currentColor" stroke-width="0.5"/>
+  </svg>
+</div>
+
+<!-- ============ top nav ============ -->
+<header class="topnav">
+  <div class="topnav-bar">
+    <div class="container topnav-row">
+      <div class="brand">
+        <a class="brand-name" href="#top">Zhiyue Zhang</a>
+        <span class="brand-sub">Portfolio &amp; Archive</span>
+      </div>
+      <div class="nav-desktop">
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link is-active" href="#section-about" data-nav="about"><span class="num">01.</span><span>About</span></a>
+          <a class="nav-link" href="#section-publications" data-nav="publications"><span class="num">02.</span><span>Publications</span></a>
+          <a class="nav-link" href="#section-projects" data-nav="projects"><span class="num">03.</span><span>Projects</span></a>
+          <a class="nav-link" href="assets/cv.pdf" target="_blank" rel="noopener" data-cv><span class="num">04.</span><span>CV</span></a>
+        </nav>
+        <div class="nav-sep"></div>
+        <button class="theme-btn" type="button" data-mode="system" aria-label="Theme: follow system">
+          <svg class="ic-system" aria-hidden="true"><use href="#i-monitor"/></svg>
+          <svg class="ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+      <div class="nav-mobile">
+        <button class="theme-btn" type="button" data-mode="system" aria-label="Theme: follow system">
+          <svg class="ic-system" aria-hidden="true"><use href="#i-monitor"/></svg>
+          <svg class="ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-panel">
+          <span class="sr-only">Open main menu</span>
+          <svg class="ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobile-panel" hidden>
+    <nav class="container" aria-label="Mobile">
+      <a class="nav-link" href="#section-about"><span class="num">01.</span><span>About</span></a>
+      <a class="nav-link" href="#section-publications"><span class="num">02.</span><span>Publications</span></a>
+      <a class="nav-link" href="#section-projects"><span class="num">03.</span><span>Projects</span></a>
+      <a class="nav-link" href="assets/cv.pdf" target="_blank" rel="noopener" data-cv><span class="num">04.</span><span>CV</span></a>
+    </nav>
+  </div>
 </header>
 
-<main id="main">
+<main class="main" id="top">
+  <div class="container page">
+    <div class="layout">
 
-<section class="intro">
-  <div class="intro-text">
-    <div class="who">
-      <img src="assets/img/avatar.jpg" width="92" height="92" alt="Portrait of Zhiyue Zhang">
-      <div>
-        <h1>Zhiyue Zhang<span lang="zh">张志越</span></h1>
-        <p>3D Vision Algorithm Engineer, DJI</p>
-      </div>
-    </div>
-    <p class="lede">I work on depth perception for surfaces that fool cameras: glass, mirrors, and anything else that shows each eye a different picture.</p>
-    <p>I am a 3D vision algorithm engineer at <a href="https://www.dji.com/">DJI</a>, where I develop edge-deployed autofocus and focus tracking algorithms for handheld cameras, using monocular, stereo and multi-sensor depth estimation together with 3D point tracking. I received my MSc(Eng) from <a href="https://www.hku.hk/">HKU</a>, where I did research with <a href="https://xjqi.github.io/">Prof. Xiaojuan Qi</a>. Earlier I worked on robot perception at <a href="https://www.robosense.ai/">RoboSense</a> and studied optics at <a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a>.</p>
-    <p>3D vision is the field I plan to work in for the long term.</p>
-    <ul class="links">
-      <li><a href="mailto:alexcycheung@connect.hku.hk">alexcycheung@connect.hku.hk</a></li>
-      <li><a href="https://github.com/alexxx-yyer">GitHub</a></li>
-      <!-- <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li> -->
-      <!-- <li><a href="assets/cv.pdf">CV</a></li> -->
-    </ul>
-  </div>
+      <!-- ============ sidebar ============ -->
+      <aside class="side">
+        <div class="side-sticky">
+          <div class="card">
+            <span class="corner tl" aria-hidden="true">+</span>
+            <span class="corner br" aria-hidden="true">+</span>
 
-  <figure class="demo" id="demo">
-    <div class="stage">
-      <canvas role="img" aria-label="A camera image on the left of the divider and the estimated depth map on the right"></canvas>
-      <div class="split"></div>
-      <span class="tag tag-l">Left camera</span>
-      <span class="tag tag-r">ARStereo</span>
-      <input type="range" min="0" max="100" step="0.5" value="46" aria-label="Move the divider between camera image and estimated depth">
-      <button class="play" type="button" aria-label="Pause clip">
-        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
-      </button>
-    </div>
-    <div class="demo-row">
-      <div class="methods" role="group" aria-label="Depth method">
-        <button type="button" data-tile="1" aria-pressed="true">ARStereo</button>
-        <button type="button" data-tile="2" aria-pressed="false">PromptStereo</button>
-        <button type="button" data-tile="3" aria-pressed="false">FoundationStereo</button>
-      </div>
-      <span class="legend">near <i></i> far</span>
-    </div>
-    <figcaption><span id="demo-text"><strong>The window is closed.</strong> ARStereo returns the pane itself. In the other two, the wire fence outside shows through for parts of the clip.</span> Apple Vision Pro footage from the Spatial Video Dataset, no fine-tuning.</figcaption>
-    <div class="demo-row">
-      <div class="scenes" role="group" aria-label="Scene">
-        <button type="button" data-scene="window" aria-pressed="true" aria-label="Window" style="background-image:url(assets/clips/window.jpg)"></button>
-        <button type="button" data-scene="mirror" aria-pressed="false" aria-label="Mirror" style="background-image:url(assets/clips/mirror.jpg)"></button>
-        <button type="button" data-scene="glasswall" aria-pressed="false" aria-label="Glass wall" style="background-image:url(assets/clips/glasswall.jpg)"></button>
-      </div>
-      <a class="small" href="https://alexxx-yyer.github.io/ARStereo-page/">More scenes and methods</a>
-    </div>
-  </figure>
-</section>
+            <div class="field" id="field">
+              <canvas id="field-canvas" aria-hidden="true"></canvas>
+              <div class="field-label">
+                <span class="dot"></span>
+                <span>Depth.Field</span>
+                <span class="ang" id="field-ang">+24.1° · +20.6°</span>
+              </div>
+              <div class="field-status"><span class="pulse"></span><span>3D Vision @ DJI</span></div>
+            </div>
 
-<section class="sec" id="news">
-  <h2>News</h2>
-  <div>
-    <ul class="dated">
-      <li><time datetime="2026-12">2026.12</time><span>The ARStereo <a href="https://alexxx-yyer.github.io/ARStereo-page/">project page</a> and <a href="https://github.com/alexxx-yyer/ARStereo">code</a> are online.</span></li>
-      <li><time datetime="2026-11">2026.11</time><span><a href="#arstereo">ARStereo</a> is accepted to AAAI 2027.</span></li>
-      <li><time datetime="2026-11">2026.11</time><span>Became a full-time 3D vision algorithm engineer at DJI.</span></li>
-      <li><time datetime="2026-11">2026.11</time><span>Graduated from HKU with an MSc(Eng), top 3 by CGPA (top 1%).</span></li>
-      <li><time datetime="2026-07">2026.07</time><span>Joined DJI in Shenzhen as a 3D vision algorithm intern.</span></li>
-      <li><time datetime="2026-06">2026.06</time><span><a href="#foundationgeo">FoundationGeo</a> is accepted to ECCV 2026.</span></li>
-    </ul>
-    <details>
-      <summary>Earlier</summary>
-      <ul class="dated">
-        <li><time datetime="2025-09">2025.09</time><span>Started the MSc(Eng) in Electrical and Electronic Engineering at HKU.</span></li>
-        <li><time datetime="2025-06">2025.06</time><span>Graduated from Sun Yat-sen University with an Excellent Bachelor Thesis award (top 5%).</span></li>
-        <li><time datetime="2025-05">2025.05</time><span>Joined RoboSense as a robotics perception intern.</span></li>
-      </ul>
-    </details>
-  </div>
-</section>
+            <div class="card-body">
+              <div class="id-row">
+                <div class="photo"><img src="assets/img/portrait.jpg" width="800" height="1200" alt="Zhiyue Zhang"></div>
+                <div class="id-text">
+                  <div class="name-row">
+                    <h1>Zhiyue Zhang</h1>
+                    <span class="cn" lang="zh">张志越</span>
+                  </div>
+                  <p class="role">3D Vision Algorithm Engineer <span class="org-line2">DJI</span></p>
+                </div>
+              </div>
 
-<section class="sec" id="research">
-  <h2>Research</h2>
-  <div>
-    <p class="question">How can a camera measure the distance to a surface it can barely see?</p>
-    <ul class="themes">
-      <li>
-        <h3>Stereo on glass and mirrors</h3>
-        <div>
-          <p>Transparent and reflective surfaces look different from each viewpoint, so binocular matching has nothing reliable to match. I use frozen monocular models as a second opinion, both when features are matched and when the disparity is refined.</p>
-          <p class="dim small">See <a href="#arstereo">ARStereo</a></p>
+              <div class="socials">
+                <a class="sq" href="mailto:alexcycheung@connect.hku.hk" aria-label="Email" data-email="alexcycheung@connect.hku.hk"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a>
+                <a class="sq" href="https://github.com/alexxx-yyer" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+                <!-- Add when ready:
+                <a class="sq" href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener" aria-label="Google Scholar"><svg class="i" aria-hidden="true"><use href="#i-scholar"/></svg></a>
+                -->
+              </div>
+
+              <div class="focus">
+                <div class="focus-head">
+                  <h3>Research Focus</h3>
+                  <span>01/03</span>
+                </div>
+                <ul class="focus-list">
+                  <li><span class="n">01</span><span class="t">Stereo Foundation Models for Non-Lambertian Surfaces (Glass, Mirrors)</span></li>
+                  <li><span class="n">02</span><span class="t">Monocular Geometry Priors &amp; Metric Depth Estimation</span></li>
+                  <li><span class="n">03</span><span class="t">Real-Time 3D Perception for Robots &amp; Edge Devices</span></li>
+                </ul>
+              </div>
+
+              <div class="card-actions">
+                <a class="btn-solid" href="assets/cv.pdf" target="_blank" rel="noopener" data-cv>
+                  <span>Curriculum Vitae</span>
+                  <svg class="i-md" aria-hidden="true"><use href="#i-ext"/></svg>
+                </a>
+                <button class="btn-line" type="button" id="like-btn" aria-pressed="false">
+                  <svg class="i-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="heart" stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+                  <span>Like</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </li>
-      <li>
-        <h3>Geometry with real scale</h3>
-        <div>
-          <p>Monocular models recover convincing shape but struggle with absolute distance, especially for cameras unlike those in the training data. I build synthetic data that covers the focal lengths real datasets miss.</p>
-          <p class="dim small">See <a href="#foundationgeo">FoundationGeo</a></p>
-        </div>
-      </li>
-      <li>
-        <h3>Depth that runs on the edge</h3>
-        <div>
-          <p>A depth model is only useful to a robot if it keeps up. I distill and quantize stereo models for streaming use, and test whether better depth leads to better obstacle avoidance.</p>
-          <p class="dim small">See <a href="#realtime">Real-time ARStereo</a></p>
-        </div>
-      </li>
-    </ul>
-  </div>
-</section>
+      </aside>
 
-<section class="sec" id="publications">
-  <h2>Publications</h2>
-  <div>
-    <article class="work" id="arstereo">
-      <button class="thumb" type="button" aria-label="Enlarge the ARStereo architecture figure"><img src="assets/img/arstereo_arch.jpg" width="1400" height="732" loading="lazy" alt="ARStereo architecture: a monocular-to-stereo adapter feeds the cost volume, and surface-consistency guidance steers the refinement"></button>
-      <div>
-        <h3><a href="https://alexxx-yyer.github.io/ARStereo-page/">ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching</a></h3>
-        <p class="authors"><b>Zhiyue Zhang</b>*, Muxin Liu*, Xiaoyang Lyu, Xiaojuan Qi†</p>
-        <p class="venue"><b>AAAI 2027</b>, first author <span class="dim">(* equal contribution, † corresponding author)</span></p>
-        <p class="tldr">Turns a frozen monocular depth model into matching-aware stereo features and a surface-consistency cue. Ranks first on every Booster metric (RMSE 1.63, previous best 1.94) while staying first or competitive on KITTI and Middlebury.</p>
-        <div class="acts">
-          <a href="https://alexxx-yyer.github.io/ARStereo-page/">Project page</a>
-          <a href="https://github.com/alexxx-yyer/ARStereo">Code</a>
-          <button type="button" data-open="abs-1" aria-expanded="false">Abstract</button>
-          <button type="button" data-open="bib-1" aria-expanded="false">BibTeX</button>
-        </div>
-        <div class="more" id="abs-1" hidden>Recent stereo foundation models, enabled by large-scale training data and pretrained visual representations, have demonstrated strong zero-shot generalization across diverse scenes. Nevertheless, they remain unreliable on non-Lambertian surfaces, such as reflective and transparent objects, where view-dependent appearance makes binocular correspondence inherently ambiguous. Although targeted training data can improve performance in these challenging regions, excessive specialization may compromise the general matching capability of stereo foundation models. To address this challenge, we propose ARStereo, a framework that combines complementary model-level and data-level designs. At the model level, we introduce a Monocular-to-Stereo Adapter (M2SA), which transforms intermediate representations from a frozen monocular depth foundation model into multi-scale, matching-aware structural features before cost-volume construction. We further incorporate surface-consistency guidance into recurrent refinement, leveraging local geometric discrepancies between monocular and stereo estimates to guide disparity updates. Together, these designs enable the stereo network to exploit hierarchical geometric priors as effective complementary cues when binocular evidence is unreliable. At the data level, we construct the Ambiguous Regions Stereo (ARS) dataset, comprising 25K synthetic stereo pairs with diverse objects, non-Lambertian materials, and illumination conditions. By balancing ARS with general stereo training data, ARStereo improves matching in challenging regions while preserving broad zero-shot generalization. Experiments show that ARStereo achieves state-of-the-art performance on Booster and substantial improvements on reflective and transparent regions, while maintaining leading or competitive zero-shot accuracy on KITTI and Middlebury. Qualitative results further demonstrate robust generalization to in-the-wild non-Lambertian scenes.</div>
-        <div class="more" id="bib-1" hidden><pre>@inproceedings{zhang2027arstereo,
+      <!-- ============ content ============ -->
+      <div class="content">
+        <nav class="index" aria-label="Section quick navigation">
+          <div class="index-row" id="index-row">
+            <span class="index-title">Index //</span>
+            <a href="#section-about" class="is-active"><span class="num">01</span><span>About</span></a>
+            <a href="#section-projects"><span class="num">02</span><span>Projects</span></a>
+            <a href="#section-publications"><span class="num">03</span><span>Publications</span></a>
+            <a href="#section-news"><span class="num">04</span><span>News</span></a>
+            <a href="#section-awards"><span class="num">05</span><span>Awards</span></a>
+            <a href="#section-education"><span class="num">06</span><span>Education</span></a>
+            <a href="#section-internships"><span class="num">07</span><span>Experience</span></a>
+            <a href="#section-leadership"><span class="num">08</span><span>Leadership</span></a>
+            <a href="#section-misc"><span class="num">09</span><span>Misc</span></a>
+          </div>
+        </nav>
+
+        <div class="sections">
+
+          <!-- ============ 01 about ============ -->
+          <section class="anchor" id="section-about">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">01 // Biography</span>
+                <h2>About</h2>
+              </div>
+              <div class="lang" role="group" aria-label="Biography language">
+                <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+              </div>
+            </div>
+
+            <div class="prose" data-lang="en" lang="en">
+              <p>Hi! I received my MSc(Eng) in Electrical and Electronic Engineering from <a class="tlink" href="https://www.hku.hk/" target="_blank" rel="noopener">The University of Hong Kong</a>, where I worked with <a class="tlink" href="https://xjqi.github.io/" target="_blank" rel="noopener">Prof. Xiaojuan Qi</a> in the CVMI Lab. I received my B.S. in Opto-Electronics Information Science and Engineering from <a class="tlink" href="https://www.sysu.edu.cn/" target="_blank" rel="noopener">Sun Yat-sen University</a>.</p>
+              <p>I am currently a 3D Vision Algorithm Engineer at <a class="tlink" href="https://www.dji.com/" target="_blank" rel="noopener">DJI</a>, where I develop <strong class="strong">edge-deployed autofocus and focus tracking</strong> algorithms for handheld cameras, using monocular, stereo and multi-sensor depth estimation together with 3D point tracking. Previously, I was a robotics perception intern at <a class="tlink" href="https://www.robosense.ai/" target="_blank" rel="noopener">RoboSense</a>, where I worked on stereo calibration, multi-sensor capture and edge deployment of perception models, and an autonomous driving software intern at <a class="tlink" href="https://www.zyt.com/" target="_blank" rel="noopener">DJI Auto</a>.</p>
+              <p>My current research interests center on <strong class="strong">3D Vision</strong> and <strong class="strong">Spatial AI</strong>, with a particular focus on <strong class="strong">stereo matching for non-Lambertian surfaces</strong> such as glass and mirrors. I am also broadly interested in <strong class="strong">Monocular Geometry Priors</strong>, <strong class="strong">Metric Depth Estimation</strong>, <strong class="strong">Synthetic Data Generation</strong>, and <strong class="strong">Real-Time Deployment</strong> of 3D perception models. 3D vision is the field I plan to work in for the long term.</p>
+              <p>Before moving into 3D vision, I was trained in optics and built a structured-light microscopic 3D reconstruction system for my bachelor thesis, which received the Excellent Bachelor Thesis award.</p>
+              <p><strong class="strong">I am always happy to discuss research ideas and explore potential collaborations!</strong></p>
+            </div>
+
+            <div class="prose" data-lang="zh" lang="zh" hidden>
+              <p>你好！我硕士毕业于<a class="tlink" href="https://www.hku.hk/" target="_blank" rel="noopener">香港大学</a>电气与计算机工程系，期间在 CVMI Lab 跟随 <a class="tlink" href="https://xjqi.github.io/" target="_blank" rel="noopener">Xiaojuan Qi 教授</a>开展研究。本科毕业于<a class="tlink" href="https://www.sysu.edu.cn/" target="_blank" rel="noopener">中山大学</a>物理学院光电信息科学与工程专业。</p>
+              <p>我目前在<a class="tlink" href="https://www.dji.com/" target="_blank" rel="noopener">大疆创新</a>担任 3D 视觉算法工程师，主要负责手持影像的<strong class="strong">端侧对焦及跟焦算法</strong>，技术栈包括单双目与多传感器深度估计，以及 3D 点跟踪。此前我在<a class="tlink" href="https://www.robosense.ai/" target="_blank" rel="noopener">速腾聚创</a>担任机器人感知算法实习生，做过双目标定、多传感器采集和端侧感知部署；也曾在<a class="tlink" href="https://www.zyt.com/" target="_blank" rel="noopener">大疆车载</a>担任自动驾驶软件实习生。</p>
+              <p>我的研究兴趣集中在<strong class="strong">三维视觉</strong>与<strong class="strong">空间智能</strong>，尤其关注玻璃、镜面等<strong class="strong">非朗伯表面上的双目立体匹配</strong>。我也对<strong class="strong">单目几何先验</strong>、<strong class="strong">绝对深度估计</strong>、<strong class="strong">合成数据生成</strong>以及三维感知模型的<strong class="strong">实时部署</strong>感兴趣，并打算长期在 3D 领域发展。</p>
+              <p>进入三维视觉之前，我接受的是光学方向的训练，本科毕业设计搭建了结构光显微三维重建系统，获评中山大学优秀毕业论文。</p>
+              <p><strong class="strong">非常欢迎交流研究想法、探讨合作！</strong></p>
+            </div>
+
+            <!-- FIG. 01 -->
+            <div class="fig">
+              <div class="fig-cap">
+                <span class="l">Fig. 01 · Stereo Depth Beyond Lambertian Surfaces</span>
+                <span class="r">Interactive Diagram</span>
+              </div>
+              <div class="fig-grid" id="fig-grid">
+                <button class="panel" type="button" aria-pressed="false">
+                  <div>
+                    <div class="panel-head"><span class="t">01 / Mono Prior</span><span class="f">D_m = f(I_L)</span></div>
+                    <div class="panel-art">
+                      <svg viewBox="0 0 180 72" aria-hidden="true">
+                        <g transform="translate(16 14)">
+                          <polygon points="0,6 46,0 46,38 0,44" fill="none" class="k-line" stroke-width="1.1"/>
+                          <path d="M4 37 Q23 23 42 31" fill="none" class="k-n400" stroke-width="1"/>
+                          <path d="M4 28 Q23 15 42 22" fill="none" class="k-n400" stroke-width="1"/>
+                          <path d="M4 19 Q23 8 42 13" fill="none" class="k-acc glow" stroke-width="1.4"/>
+                        </g>
+                        <path d="M70 36 H95" fill="none" class="k-n400 flow" stroke-width="1.1"/>
+                        <path d="M92 32.5 l4 3.5 -4 3.5" fill="none" class="k-n400" stroke-width="1.1"/>
+                        <g transform="translate(104 18)"><polygon points="0,6 18,0 18,30 0,36" fill="none" class="k-n400" stroke-width="1" stroke-dasharray="2 2"/></g>
+                        <g transform="translate(120 18)"><polygon points="0,6 18,0 18,30 0,36" fill="none" class="k-line" stroke-width="1.1"/></g>
+                        <g transform="translate(136 18)"><polygon points="0,6 18,0 18,30 0,36" class="f-accfill k-acc" stroke-width="1.4"/><rect x="5" y="12" width="7" height="7" class="f-acc glow"/></g>
+                      </svg>
+                    </div>
+                  </div>
+                  <p>A frozen monocular foundation model still perceives a plausible surface where binocular evidence fails.</p>
+                </button>
+
+                <button class="panel is-active" type="button" aria-pressed="true">
+                  <div>
+                    <div class="panel-head"><span class="t">02 / Stereo Match</span><span class="f">x_L → x_R</span></div>
+                    <div class="panel-art">
+                      <svg viewBox="0 0 180 72" aria-hidden="true">
+                        <path d="M8 38 H172" fill="none" class="k-n400 flow" stroke-width="1"/>
+                        <g transform="translate(18 15)"><polygon points="0,6 50,0 50,40 0,46" fill="none" class="k-n400" stroke-width="1"/></g>
+                        <g transform="translate(112 15)"><polygon points="0,6 50,0 50,40 0,46" fill="none" class="k-line" stroke-width="1.1"/></g>
+                        <path d="M46 34 Q93 4 140 34" fill="none" class="k-acc flow" stroke-width="1.2"/>
+                        <circle cx="46" cy="38" r="2.6" class="f-acc"/>
+                        <g class="slide">
+                          <circle cx="140" cy="38" r="2.6" class="f-acc"/>
+                          <path d="M133 34v-3h3M147 34v-3h-3M133 42v3h3M147 42v3h-3" fill="none" class="k-acc" stroke-width="1"/>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <p>Multi-scale ViT features become matching-aware structure before the cost volume is built (M2SA).</p>
+                </button>
+
+                <button class="panel" type="button" aria-pressed="false">
+                  <div>
+                    <div class="panel-head"><span class="t">03 / Surface Guide</span><span class="f">n̂_s ≈ n̂_m</span></div>
+                    <div class="panel-art">
+                      <svg viewBox="0 0 180 72" aria-hidden="true">
+                        <path d="M14 56 C50 34 104 32 166 50" fill="none" class="k-line" stroke-width="1.2"/>
+                        <path d="M37.7 45.2 L32.9 30.6" class="k-n400 align" style="--r:30deg; transform-origin:37.7px 45.2px" stroke-width="1.1" marker-end="url(#mk-n)"/>
+                        <path d="M80.3 38 L79.7 22.6" class="k-n400 align" style="--r:-26deg; transform-origin:80.3px 38px" stroke-width="1.1" marker-end="url(#mk-n)"/>
+                        <path d="M129.8 41.6 L132.4 26.4" class="k-n400 align" style="--r:34deg; transform-origin:129.8px 41.6px" stroke-width="1.1" marker-end="url(#mk-n)"/>
+                        <path d="M37.7 45.2 L32.9 30.6" class="k-acc" stroke-width="1.3" marker-end="url(#mk-acc)"/>
+                        <path d="M80.3 38 L79.7 22.6" class="k-acc" stroke-width="1.3" marker-end="url(#mk-acc)"/>
+                        <path d="M129.8 41.6 L132.4 26.4" class="k-acc" stroke-width="1.3" marker-end="url(#mk-acc)"/>
+                        <circle cx="158" cy="16" r="7" fill="none" class="k-acc flow" stroke-width="1"/>
+                        <path d="M163 9.5 l2.6 3 -3.8 1" fill="none" class="k-acc" stroke-width="1"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <p>Normal conflicts between mono and stereo estimates steer recurrent refinement on glass and mirrors (SCG).</p>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 02 projects ============ -->
+          <section class="anchor" id="section-projects">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">02 // Open-Source</span>
+                <h2>Open-Source Projects</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="list">
+              <article class="proj">
+                <div class="proj-thumb"><div class="thumb"><img src="assets/img/arstereo_og.jpg" width="1200" height="630" loading="lazy" alt="ARStereo qualitative comparison against stereo foundation models"></div></div>
+                <div class="proj-body">
+                  <div class="proj-top">
+                    <div class="l">
+                      <span class="id">[OS.01]</span>
+                      <h3>ARStereo</h3>
+                      <a class="stars" href="https://github.com/alexxx-yyer/ARStereo" target="_blank" rel="noopener"><img src="https://img.shields.io/github/stars/alexxx-yyer/ARStereo?style=social" alt="GitHub stars" loading="lazy"></a>
+                    </div>
+                    <span class="yr">2026</span>
+                  </div>
+                  <p class="proj-sub">Zero-shot stereo foundation model for glass, mirrors and other non-Lambertian surfaces (AAAI 2027).</p>
+                  <p class="proj-desc">Official code for ARStereo. A frozen monocular depth model is adapted into matching-aware stereo features (M2SA) and surface-consistency guidance (SCG), trained with the 25K-pair ARS dataset. It cuts Booster RMSE from 1.94 to 1.63, ranks first on KITTI 2015 and Middlebury 2021 and ties for first on KITTI 2012, and reconstructs windows and mirrors from Apple Vision Pro captures.</p>
+                  <div class="tags"><span class="tag">Stereo Matching</span><span class="tag">Non-Lambertian</span><span class="tag">Foundation Model</span><span class="tag">Zero-Shot</span><span class="tag">Synthetic Data</span></div>
+                  <div class="pills">
+                    <a class="pill" href="https://alexxx-yyer.github.io/ARStereo-page/" target="_blank" rel="noopener"><span>Project Page</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <a class="pill" href="https://github.com/alexxx-yyer/ARStereo" target="_blank" rel="noopener"><span>Code</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj">
+                <div class="proj-thumb"><div class="thumb"><video src="assets/img/realtime.mp4" poster="assets/img/realtime.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Real-time stereo depth comparison on a glass corridor"></video></div></div>
+                <div class="proj-body">
+                  <div class="proj-top">
+                    <div class="l">
+                      <span class="id">[OS.02]</span>
+                      <h3>Real-Time Glass-Aware Stereo</h3>
+                    </div>
+                    <span class="yr">2026</span>
+                  </div>
+                  <p class="proj-sub">96.4 FPS stereo depth at 544 × 544 with TensorRT INT8, and 73.9 FPS end-to-end streaming.</p>
+                  <p class="proj-desc">Low-resolution feature distillation and two-stage iteration distillation compress ARStereo's ViT encoder and recurrent refinement. With ROS and custom CUDA kernels it streams depth from passive stereo cameras such as ZED 2i, and removes false depth on glass when plugged into the NavDP navigation stack.</p>
+                  <div class="tags"><span class="tag">Distillation</span><span class="tag">TensorRT</span><span class="tag">CUDA</span><span class="tag">ROS</span><span class="tag">Navigation</span></div>
+                  <div class="pills">
+                    <a class="pill" href="https://alexxx-yyer.github.io/Demo-Page-Glass-Aware-Illumination-Invariant-Stereo-Foundation-Model/" target="_blank" rel="noopener"><span>Demo Page</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="proj">
+                <div class="proj-thumb"><div class="thumb"><img src="assets/img/micro.jpg" width="960" height="540" loading="lazy" alt="Microscopic sample and its IGEV disparity map"></div></div>
+                <div class="proj-body">
+                  <div class="proj-top">
+                    <div class="l">
+                      <span class="id">[OS.03]</span>
+                      <h3>Microscopic 3D Reconstruction</h3>
+                    </div>
+                    <span class="yr">2025</span>
+                  </div>
+                  <p class="proj-sub">Multi-optical-path structured-light microscope with 10 µm absolute error. Excellent Bachelor Thesis.</p>
+                  <p class="proj-desc">A microscope platform that combines SLM structured light with stereo imaging: Gray-code temporal coding for textureless samples, SGBM and IGEV for passive reconstruction, and a custom 0.25 mm checkerboard for calibration and epipolar rectification. Relative error stays below 2% across samples.</p>
+                  <div class="tags"><span class="tag">Structured Light</span><span class="tag">Stereo Calibration</span><span class="tag">IGEV</span><span class="tag">Optics</span></div>
+                  <div class="pills">
+                    <a class="pill" href="https://alexxx-yyer.github.io/project-page-microscopic-3d-reconstruction" target="_blank" rel="noopener"><span>Project Page</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ 03 publications ============ -->
+          <section class="anchor" id="section-publications">
+            <div class="sec-head tight">
+              <div class="sec-title">
+                <span class="sec-label">03 // Selected Works</span>
+                <h2>Selected Publications</h2>
+              </div>
+            </div>
+            <p class="pub-note">Note // <u>Underline</u> &amp; * denote equal contribution; † denotes corresponding author.</p>
+            <div class="list">
+              <article class="pub">
+                <div class="pub-thumb">
+                  <div class="thumb zoom" data-full="assets/img/arstereo_arch.jpg" role="button" tabindex="0" aria-label="Enlarge ARStereo figure">
+                    <img src="assets/img/arstereo_arch.jpg" width="1400" height="732" loading="lazy" alt="ARStereo architecture: M2SA adapter and surface-consistency guidance">
+                    <span class="zoom-ic"><svg class="i-md" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                  </div>
+                </div>
+                <div class="pub-body">
+                  <div class="pub-meta">
+                    <span class="id">[W.01]</span>
+                    <span class="badge-solid">AAAI 2027</span>
+                    <span class="badge-line">First Author</span>
+                    <span class="yr">2027</span>
+                  </div>
+                  <h3><a href="https://alexxx-yyer.github.io/ARStereo-page/" target="_blank" rel="noopener">ARStereo: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching</a></h3>
+                  <p class="authors"><span class="me">Zhiyue Zhang</span><sup>*</sup>, <span class="eq">Muxin Liu</span><sup>*</sup>, Xiaoyang Lyu, Xiaojuan Qi<sup>†</sup></p>
+                  <p class="pub-desc">A frozen monocular depth model is turned into matching-aware stereo features and surface-consistency guidance, trained on 25K path-traced non-Lambertian stereo pairs. State of the art on Booster while keeping zero-shot accuracy on KITTI and Middlebury.</p>
+                  <div class="pills">
+                    <a class="pill" href="https://alexxx-yyer.github.io/ARStereo-page/" target="_blank" rel="noopener"><span>Project</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <a class="pill" href="https://github.com/alexxx-yyer/ARStereo" target="_blank" rel="noopener"><span>Code</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <button class="pill" type="button" data-drawer="abs-1" aria-expanded="false"><span>Abstract</span></button>
+                    <button class="pill" type="button" data-drawer="bib-1" aria-expanded="false"><span>BibTeX</span></button>
+                  </div>
+                  <div class="drawer" id="abs-1" hidden>Recent stereo foundation models, enabled by large-scale training data and pretrained visual representations, have demonstrated strong zero-shot generalization across diverse scenes. Nevertheless, they remain unreliable on non-Lambertian surfaces, such as reflective and transparent objects, where view-dependent appearance makes binocular correspondence inherently ambiguous. Although targeted training data can improve performance in these challenging regions, excessive specialization may compromise the general matching capability of stereo foundation models. To address this challenge, we propose ARStereo, a framework that combines complementary model-level and data-level designs. At the model level, we introduce a Monocular-to-Stereo Adapter (M2SA), which transforms intermediate representations from a frozen monocular depth foundation model into multi-scale, matching-aware structural features before cost-volume construction. We further incorporate surface-consistency guidance into recurrent refinement, leveraging local geometric discrepancies between monocular and stereo estimates to guide disparity updates. Together, these designs enable the stereo network to exploit hierarchical geometric priors as effective complementary cues when binocular evidence is unreliable. At the data level, we construct the Ambiguous Regions Stereo (ARS) dataset, comprising 25K synthetic stereo pairs with diverse objects, non-Lambertian materials, and illumination conditions. By balancing ARS with general stereo training data, ARStereo improves matching in challenging regions while preserving broad zero-shot generalization. Experiments show that ARStereo achieves state-of-the-art performance on Booster and substantial improvements on reflective and transparent regions, while maintaining leading or competitive zero-shot accuracy on KITTI and Middlebury. Qualitative results further demonstrate robust generalization to in-the-wild non-Lambertian scenes.</div>
+                  <div class="drawer" id="bib-1" hidden>
+                    <button class="pill copy-btn" type="button" data-copy="bibtxt-1"><span>Copy</span></button>
+<pre id="bibtxt-1">@inproceedings{zhang2027arstereo,
   title     = {{ARStereo}: Rethinking Monocular Geometry Priors for Zero-Shot Non-Lambertian Stereo Matching},
   author    = {Zhang, Zhiyue and Liu, Muxin and Lyu, Xiaoyang and Qi, Xiaojuan},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
-}</pre><button class="copy" type="button">Copy BibTeX</button></div>
-      </div>
-    </article>
+}</pre>
+                  </div>
+                </div>
+              </article>
 
-    <article class="work" id="foundationgeo">
-      <button class="thumb" type="button" aria-label="Enlarge the FoundationGeo teaser"><img src="assets/img/foundationgeo.jpg" width="960" height="549" loading="lazy" alt="FoundationGeo teaser: metric depth accuracy over seven datasets and reconstructions of indoor, driving and manipulation scenes"></button>
-      <div>
-        <h3><a href="https://mx-liu6.github.io/FoundationGeo-web/">FoundationGeo: Learning Spatial Pixel-Wise Fields for Monocular Metric Geometry</a></h3>
-        <p class="authors">Muxin Liu*, Xiaoyang Lyu*, Tianhe Ren, Peng Dai, Xiaoshan Wu, <b>Zhiyue Zhang</b>, Jiaqi Zhang, Jiehong Lin, Shaoshuai Shi†, Xiaojuan Qi†</p>
-        <p class="venue"><b>ECCV 2026</b></p>
-        <p class="tldr">Pixel-wise scale and ray-direction fields turn relative geometry into metric 3D point maps. I generated the multi-focal synthetic data (35K+ Blender renders) that fills the gaps in focal-length coverage.</p>
-        <div class="acts">
-          <a href="https://arxiv.org/abs/2607.11588">Paper</a>
-          <a href="https://mx-liu6.github.io/FoundationGeo-web/">Project page</a>
-          <a href="https://github.com/mx-liu6/FoundationGeo">Code</a>
-          <a href="https://huggingface.co/mxliu-hku/FoundationGeo-1.1">Model</a>
-          <button type="button" data-open="abs-2" aria-expanded="false">Abstract</button>
-          <button type="button" data-open="bib-2" aria-expanded="false">BibTeX</button>
-        </div>
-        <div class="more" id="abs-2" hidden>We present FoundationGeo, a two-stage framework that explicitly bridges relative and metric prediction via spatial calibration and principled data design. Stage 1 learns a high-fidelity, affine-invariant geometry model by initializing with DINOv3 and training on a curated 10.2M-sample multi-domain corpus with complementary local-detail supervision, yielding sharp boundaries and strong cross-domain generalization. Stage 2 moves beyond global scaling by introducing lightweight pixel-wise calibration fields for metric estimation: a scale field for spatially varying metric alignment and a ray-direction correction field that mitigates directional bias in point-map geometry, together producing metrically consistent 3D point maps. Beyond model design, we identify camera intrinsic coverage, especially focal length distribution mismatch between training and test data, as a key bottleneck for zero-shot metric generalization: performance drops sharply when test intrinsics fall outside the training distribution. To address this, we synthesize additional training data across diverse focal lengths using a Blender-based data engine, repairing under-covered focal regimes and improving robustness under intrinsic shift. Extensive zero-shot evaluations across seven benchmarks show that FoundationGeo significantly strengthens cross-domain robustness, staying near the top across diverse domains while avoiding the sharp cross-domain performance drops observed in other methods. This consistency translates into the best overall performance, surpassing heavier baselines by over 5.2% on average.</div>
-        <div class="more" id="bib-2" hidden><pre>@inproceedings{liu2026foundationgeo,
+              <article class="pub">
+                <div class="pub-thumb">
+                  <div class="thumb zoom" data-full="assets/img/foundationgeo.jpg" role="button" tabindex="0" aria-label="Enlarge FoundationGeo figure">
+                    <img src="assets/img/foundationgeo.jpg" width="960" height="549" loading="lazy" alt="FoundationGeo teaser: metric depth accuracy and reconstructions">
+                    <span class="zoom-ic"><svg class="i-md" aria-hidden="true"><use href="#i-zoom"/></svg></span>
+                  </div>
+                </div>
+                <div class="pub-body">
+                  <div class="pub-meta">
+                    <span class="id">[W.02]</span>
+                    <span class="badge-solid">ECCV 2026</span>
+                    <span class="yr">2026</span>
+                  </div>
+                  <h3><a href="https://arxiv.org/abs/2607.11588" target="_blank" rel="noopener">FoundationGeo: Learning Spatial Pixel-Wise Fields for Monocular Metric Geometry</a></h3>
+                  <p class="authors"><span class="eq">Muxin Liu</span><sup>*</sup>, <span class="eq">Xiaoyang Lyu</span><sup>*</sup>, Tianhe Ren, Peng Dai, Xiaoshan Wu, <span class="me">Zhiyue Zhang</span>, Jiaqi Zhang, Jiehong Lin, Shaoshuai Shi<sup>†</sup>, Xiaojuan Qi<sup>†</sup></p>
+                  <p class="pub-desc">Pixel-wise scale and ray-direction fields turn a strong relative geometry model into metrically consistent 3D point maps, with a Blender data engine that fills under-covered focal lengths.</p>
+                  <div class="pills">
+                    <a class="pill" href="https://arxiv.org/abs/2607.11588" target="_blank" rel="noopener"><span>Paper</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <a class="pill" href="https://mx-liu6.github.io/FoundationGeo-web/" target="_blank" rel="noopener"><span>Project</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <a class="pill" href="https://github.com/mx-liu6/FoundationGeo" target="_blank" rel="noopener"><span>Code</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <a class="pill" href="https://huggingface.co/mxliu-hku/FoundationGeo-1.1" target="_blank" rel="noopener"><span>Models</span><svg class="i-sm" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                    <button class="pill" type="button" data-drawer="abs-2" aria-expanded="false"><span>Abstract</span></button>
+                    <button class="pill" type="button" data-drawer="bib-2" aria-expanded="false"><span>BibTeX</span></button>
+                  </div>
+                  <div class="drawer" id="abs-2" hidden>We present FoundationGeo, a two-stage framework that explicitly bridges relative and metric prediction via spatial calibration and principled data design. Stage 1 learns a high-fidelity, affine-invariant geometry model by initializing with DINOv3 and training on a curated 10.2M-sample multi-domain corpus with complementary local-detail supervision, yielding sharp boundaries and strong cross-domain generalization. Stage 2 moves beyond global scaling by introducing lightweight pixel-wise calibration fields for metric estimation: a scale field for spatially varying metric alignment and a ray-direction correction field that mitigates directional bias in point-map geometry, together producing metrically consistent 3D point maps. Beyond model design, we identify camera intrinsic coverage, especially focal length distribution mismatch between training and test data, as a key bottleneck for zero-shot metric generalization: performance drops sharply when test intrinsics fall outside the training distribution. To address this, we synthesize additional training data across diverse focal lengths using a Blender-based data engine, repairing under-covered focal regimes and improving robustness under intrinsic shift. Extensive zero-shot evaluations across seven benchmarks show that FoundationGeo significantly strengthens cross-domain robustness, staying near the top across diverse domains while avoiding the sharp cross-domain performance drops observed in other methods. This consistency translates into the best overall performance, surpassing heavier baselines by over 5.2% on average.</div>
+                  <div class="drawer" id="bib-2" hidden>
+                    <button class="pill copy-btn" type="button" data-copy="bibtxt-2"><span>Copy</span></button>
+<pre id="bibtxt-2">@inproceedings{liu2026foundationgeo,
   title        = {FoundationGeo: Learning Spatial Pixel-Wise Fields for Monocular Metric Geometry},
   author       = {Liu, Muxin and Lyu, Xiaoyang and Ren, Tianhe and Dai, Peng and Wu, Xiaoshan and Zhang, Zhiyue and Zhang, Jiaqi and Lin, Jiehong and Shi, Shaoshuai and Qi, Xiaojuan},
   booktitle    = {European Conference on Computer Vision},
   pages        = {353--371},
   year         = {2026},
   organization = {Springer}
-}</pre><button class="copy" type="button">Copy BibTeX</button></div>
+}</pre>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ 04 news ============ -->
+          <section class="anchor" id="section-news">
+            <div class="sec-head tight">
+              <div class="sec-title">
+                <span class="sec-label">04 // Chronicle</span>
+                <h2>News</h2>
+              </div>
+              <div class="news-filter">
+                <button class="sec-link" type="button" id="news-filter-btn" aria-haspopup="true" aria-expanded="false"><span id="news-filter-label">All (11)</span><svg class="i-sm" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <div class="news-menu" id="news-menu" role="menu" hidden></div>
+              </div>
+            </div>
+            <div class="list" id="news-list">
+              <div class="news-item" data-year="2026"><time datetime="2026-12">2026.12</time><p>The <a class="tlink" href="https://alexxx-yyer.github.io/ARStereo-page/" target="_blank" rel="noopener">ARStereo project page</a> and <a class="tlink" href="https://github.com/alexxx-yyer/ARStereo" target="_blank" rel="noopener">code</a> are now online!</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-11">2026.11</time><p>Our paper <a class="tlink" href="https://alexxx-yyer.github.io/ARStereo-page/" target="_blank" rel="noopener">ARStereo</a> on zero-shot stereo matching for non-Lambertian surfaces is accepted to <strong class="strong">AAAI 2027</strong>!</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-11">2026.11</time><p>Became a full-time 3D Vision Algorithm Engineer at <a class="tlink" href="https://www.dji.com/" target="_blank" rel="noopener">DJI</a>, working on edge-deployed autofocus and focus tracking for handheld cameras.</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-11">2026.11</time><p>Graduated from <a class="tlink" href="https://www.hku.hk/" target="_blank" rel="noopener">HKU</a> with an MSc(Eng), top 3 by CGPA (top 1%).</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-07">2026.07</time><p>Joined <a class="tlink" href="https://www.dji.com/" target="_blank" rel="noopener">DJI</a> in Shenzhen as a 3D Vision Algorithm Intern.</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-06">2026.06</time><p><a class="tlink" href="https://mx-liu6.github.io/FoundationGeo-web/" target="_blank" rel="noopener">FoundationGeo</a> on monocular metric geometry is accepted to <strong class="strong">ECCV 2026</strong>!</p></div>
+              <div class="news-item" data-year="2026"><time datetime="2026-03">2026.03</time><p>Started working on non-Lambertian stereo matching with Prof. Xiaojuan Qi at HKU.</p></div>
+              <div class="news-item" data-year="2025"><time datetime="2025-09">2025.09</time><p>Started my MSc(Eng) in Electrical and Electronic Engineering at <a class="tlink" href="https://www.hku.hk/" target="_blank" rel="noopener">HKU</a>.</p></div>
+              <div class="news-item" data-year="2025" data-more><time datetime="2025-06">2025.06</time><p>Graduated from Sun Yat-sen University. My bachelor thesis received the Excellent Bachelor Thesis award (top 5%).</p></div>
+              <div class="news-item" data-year="2025" data-more><time datetime="2025-05">2025.05</time><p>Joined <a class="tlink" href="https://www.robosense.ai/" target="_blank" rel="noopener">RoboSense</a> as a Robotics Perception Algorithm Engineer Intern.</p></div>
+              <div class="news-item" data-year="2025" data-more><time datetime="2025-03">2025.03</time><p>Joined <a class="tlink" href="https://www.zyt.com/" target="_blank" rel="noopener">DJI Auto</a> as an Autonomous Driving Software Engineer Intern.</p></div>
+            </div>
+            <button class="pill more-btn" type="button" id="news-more"><span>+ 3 Earlier Entries</span></button>
+          </section>
+
+          <!-- ============ 05 awards ============ -->
+          <section class="anchor" id="section-awards">
+            <div class="sec-head tight">
+              <div class="sec-title">
+                <span class="sec-label">05 // Distinctions</span>
+                <h2>Honors and Awards</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="list">
+              <div class="hon"><div class="hon-l"><time>2026.11</time><div><span class="ttl">Top 3 in the MSc(Eng) by CGPA</span> <span class="org">· The University of Hong Kong</span></div></div><span class="hon-badge">Top 1%</span></div>
+              <div class="hon"><div class="hon-l"><time>2026.11</time><div><span class="ttl">Excellent Master's Dissertation</span> <span class="org">· The University of Hong Kong</span></div></div><span class="hon-badge">Top 5%</span></div>
+              <div class="hon"><div class="hon-l"><time>2025.06</time><div><span class="ttl">Excellent Bachelor Thesis</span> <span class="org">· Sun Yat-sen University</span></div></div><span class="hon-badge">Top 5%</span></div>
+              <div class="hon"><div class="hon-l"><time>2024.10</time><div><span class="ttl">Third-Class Scholarship</span> <span class="org">· Sun Yat-sen University</span></div></div></div>
+              <div class="hon"><div class="hon-l"><time>2024.03</time><div><span class="ttl">Three-Star Volunteer</span> <span class="org">· Sun Yat-sen University</span></div></div></div>
+              <div class="hon"><div class="hon-l"><time>2023.12</time><div><span class="ttl">Outstanding Student Leader Scholarship</span> <span class="org">· Sun Yat-sen University</span></div></div></div>
+              <div class="hon"><div class="hon-l"><time>2022.12</time><div><span class="ttl">Third-Class Scholarship</span> <span class="org">· Sun Yat-sen University</span></div></div></div>
+              <div class="hon"><div class="hon-l"><time>2022.10</time><div><span class="ttl">Outstanding Student Leader Scholarship</span> <span class="org">· Sun Yat-sen University</span></div></div></div>
+            </div>
+          </section>
+
+          <!-- ============ 06 education ============ -->
+          <section class="anchor" id="section-education">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">06 // Academic Lineage</span>
+                <h2>Education</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="list">
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/hku.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.hku.hk/" target="_blank" rel="noopener">The University of Hong Kong</a></h3><span class="when">2025.09 - 2026.11</span></div>
+                  <div class="org-line"><p class="what">MSc(Eng) in Electrical and Electronic Engineering</p><p class="where">Hong Kong SAR</p></div>
+                </div>
+              </div>
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/sysu.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.sysu.edu.cn/" target="_blank" rel="noopener">Sun Yat-sen University</a></h3><span class="when">2021.09 - 2025.06</span></div>
+                  <div class="org-line"><p class="what">B.S. in Opto-Electronics Information Science and Engineering</p><p class="where">Guangzhou, China</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 07 internships ============ -->
+          <section class="anchor" id="section-internships">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">07 // Industry &amp; Labs</span>
+                <h2>Experience</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="list">
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/dji.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.dji.com/" target="_blank" rel="noopener">DJI</a></h3><span class="when">2026.11 - Present</span></div>
+                  <div class="org-line"><p class="what">3D Vision Algorithm Engineer</p><p class="where">Shenzhen, China</p></div>
+                </div>
+              </div>
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/dji.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.dji.com/" target="_blank" rel="noopener">DJI</a></h3><span class="when">2026.07 - 2026.11</span></div>
+                  <div class="org-line"><p class="what">3D Vision Algorithm Intern</p><p class="where">Shenzhen, China</p></div>
+                </div>
+              </div>
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/hku.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://xjqi.github.io/" target="_blank" rel="noopener">HKU CVMI Lab</a></h3><span class="when">2026.01 - 2026.07</span></div>
+                  <div class="org-line"><p class="what">Student Researcher (advised by Prof. Xiaojuan Qi)</p><p class="where">Hong Kong SAR</p></div>
+                </div>
+              </div>
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/robosense.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.robosense.ai/" target="_blank" rel="noopener">RoboSense</a></h3><span class="when">2025.05 - 2026.02</span></div>
+                  <div class="org-line"><p class="what">Robotics Perception Algorithm Engineer Intern</p><p class="where">Shenzhen, China</p></div>
+                </div>
+              </div>
+              <div class="org-row">
+                <div class="logo"><img src="assets/img/logos/zyt.png" alt="" loading="lazy"></div>
+                <div class="org-main">
+                  <div class="org-line"><h3><a href="https://www.zyt.com/" target="_blank" rel="noopener">DJI Auto</a></h3><span class="when">2025.03 - 2025.05</span></div>
+                  <div class="org-line"><p class="what">Autonomous Driving Software Engineer Intern</p><p class="where">Shenzhen, China</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 08 leadership ============ -->
+          <section class="anchor" id="section-leadership">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">08 // Leadership</span>
+                <h2>Leadership</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="prose">
+              <ul class="dash-list">
+                <li>Head of the Official Media Center, School of Physics, Sun Yat-sen University (<span class="nw">2021.10 - 2023.10</span>).</li>
+                <li>Led a 20-member student media team: 400+ posts, 9,000+ subscribers and 310K+ cumulative views.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============ 09 misc ============ -->
+          <section class="anchor" id="section-misc">
+            <div class="sec-head">
+              <div class="sec-title">
+                <span class="sec-label">09 // Miscellanea</span>
+                <h2>Misc</h2>
+              </div>
+              <span class="sec-plus" aria-hidden="true">+</span>
+            </div>
+            <div class="prose">
+              <ul class="dash-list">
+                <li>If you'd like to collaborate or chat about stereo, depth or 3D perception, feel free to <a class="tlink" href="mailto:alexcycheung@connect.hku.hk">email me</a> directly.</li>
+                <li>Toolbox: C++, Python, PyTorch, CUDA and TensorRT, ROS, and Blender (Cycles) for synthetic data.</li>
+                <li>Before 3D vision I was trained in optics: imaging, geometric optics and optical system design.</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
       </div>
-    </article>
+    </div>
+    <div class="page-end"></div>
   </div>
-</section>
-
-<section class="sec" id="projects">
-  <h2>Projects</h2>
-  <div>
-    <article class="work" id="realtime">
-      <div class="thumb"><img src="assets/img/realtime.jpg" width="560" height="280" loading="lazy" alt="Depth maps from real-time stereo methods on a glass corridor"></div>
-      <div>
-        <h3><a href="https://alexxx-yyer.github.io/Demo-Page-Glass-Aware-Illumination-Invariant-Stereo-Foundation-Model/">Real-time ARStereo</a></h3>
-        <p class="tldr">Feature and iteration distillation plus TensorRT INT8 quantization bring ARStereo to 96 FPS at 544 × 544 on an RTX 5080, and 74 FPS end to end with ROS and CUDA pre-processing. In NavDP simulation, its depth improves obstacle avoidance around glass and mirrors.</p>
-        <div class="acts"><a href="https://alexxx-yyer.github.io/Demo-Page-Glass-Aware-Illumination-Invariant-Stereo-Foundation-Model/">Demo</a></div>
-      </div>
-    </article>
-    <article class="work" id="microscopy">
-      <div class="thumb"><img src="assets/img/micro.jpg" width="960" height="540" loading="lazy" alt="A microscopic sample next to its disparity map"></div>
-      <div>
-        <h3><a href="https://alexxx-yyer.github.io/project-page-microscopic-3d-reconstruction">Microscopic 3D reconstruction</a></h3>
-        <p class="tldr">My bachelor thesis: a stereo microscope with structured-light illumination that reconstructs small samples with about 10 µm absolute error, using Gray codes on textureless parts and learned stereo matching elsewhere.</p>
-        <div class="acts"><a href="https://alexxx-yyer.github.io/project-page-microscopic-3d-reconstruction">Project page</a></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="sec" id="experience">
-  <h2>Experience</h2>
-  <div>
-    <h3>Work</h3>
-    <ul class="cv">
-      <li><span class="when">2026.11 to now</span><div><strong><a href="https://www.dji.com/">DJI</a></strong>, 3D vision algorithm engineer, Shenzhen<p class="dim small">Edge-deployed autofocus and focus tracking algorithms for handheld cameras, built on monocular, stereo and multi-sensor depth estimation and 3D point tracking.</p></div></li>
-      <li><span class="when">2026.07 to 2026.11</span><div><strong><a href="https://www.dji.com/">DJI</a></strong>, 3D vision algorithm intern, Shenzhen</div></li>
-      <li><span class="when">2025.05 to 2026.02</span><div><strong><a href="https://www.robosense.ai/">RoboSense</a></strong>, robotics perception algorithm intern, Shenzhen<p class="dim small">Automated stereo calibration (0.3 px reprojection RMSE), multi-sensor capture rigs, and segmentation and stereo depth on Orin.</p></div></li>
-      <li><span class="when">2025.03 to 2025.05</span><div><strong><a href="https://www.zyt.com/">DJI Auto</a></strong>, autonomous driving software intern, Shenzhen<p class="dim small">Deployment and validation of city navigation on a TDA4 platform.</p></div></li>
-    </ul>
-    <h3>Education</h3>
-    <ul class="cv">
-      <li><span class="when">2025.09 to 2026.11</span><div><strong><a href="https://www.hku.hk/">The University of Hong Kong</a></strong><p class="dim small">MSc(Eng) in Electrical and Electronic Engineering</p></div></li>
-      <li><span class="when">2021.09 to 2025.06</span><div><strong><a href="https://www.sysu.edu.cn/">Sun Yat-sen University</a></strong>, Guangzhou<p class="dim small">B.S. in Opto-Electronics Information Science and Engineering, School of Physics</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="honors">
-  <h2>Honors and service</h2>
-  <ul class="dated">
-    <li><span class="when">2026</span><span>Top 3 in the MSc(Eng) by CGPA, The University of Hong Kong (top 1%)</span></li>
-    <li><span class="when">2026</span><span>Excellent Master's Dissertation, The University of Hong Kong (top 5%)</span></li>
-    <li><span class="when">2025</span><span>Excellent Bachelor Thesis, Sun Yat-sen University (top 5%)</span></li>
-    <li><span class="when">2024</span><span>Third-Class Scholarship, also in 2022</span></li>
-    <li><span class="when">2023</span><span>Outstanding Student Leader Scholarship, also in 2022</span></li>
-    <li><span class="when">2021</span><span>Head of the School of Physics media center until 2023, leading a team of 20</span></li>
-  </ul>
-</section>
-
 </main>
 
-<footer>
-  <span>© 2026 Zhiyue Zhang</span>
-  <span>Last updated December 2026</span>
+<footer class="footer">
+  <div class="container footer-row">
+    <p>© <span id="year">2026</span> Zhiyue Zhang · The University of Hong Kong</p>
+    <p>Revision // December 2026</p>
+  </div>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightbox-img" alt="">
+  <button type="button" id="lightbox-close">Close</button>
 </div>
 
-<dialog aria-label="Enlarged figure"><img alt=""><button type="button">Close</button></dialog>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/field.js?v=1" defer></script>
+<script src="assets/js/main.js?v=1" defer></script>
 </body>
 </html>
